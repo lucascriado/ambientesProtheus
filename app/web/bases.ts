@@ -45,7 +45,7 @@ function cardBase(b: Base): string {
       <span class="bola ${b.modo}"></span>
       <div class="base-nome">
         <div class="l1"><h3 title="${esc(b.id)}">${esc(b.id)}</h3><span class="selo ${b.modo}">${rodando ? 'no ar · ' + NOMES_MODO[b.modo] : 'parada'}</span></div>
-        <div class="l2">TCP ${b.tcp}<span class="pt"></span>${esc(b.tipo || 'banco ?')}<span class="pt"></span>release <select data-release title="Release (define o RPO e os binários do ARTE)">${opts}</select></div>
+        <div class="l2"><span>TCP ${b.tcp}</span><span class="pt"></span><span>${esc(b.tipo || 'banco ?')}</span><span class="pt"></span><span class="meta-rel"><span>release</span><select data-release title="Release (define o RPO e os binários do ARTE)">${opts}</select></span></div>
       </div>
       <div class="acoes">${rodando
         ? `<button class="btn" data-acao="${b.modo === 'servico' ? 'subir-console' : 'subir-servico'}" ${dis}>${ic('troca')}Passar para ${b.modo === 'servico' ? 'console' : 'serviço'}</button>
@@ -140,7 +140,9 @@ export async function carregaBases() {
     E.jobAtivo = r.job; E.arteLogin = !!r.login; mostraArte();
     $('#semPasta').classList.toggle('escondido', !!r.pasta);
     $('#comPasta').classList.toggle('escondido', !r.pasta);
-    $('#pastaBases').textContent = r.pasta ? `${r.pasta} · ${E.bases.length} base(s)` : '';
+    const pastaTxt = r.pasta ? `${r.pasta} · ${E.bases.length} base(s)` : '';
+    $('#pastaBases').textContent = pastaTxt;
+    $('#pastaBases').title = pastaTxt;
     $('#contBases').textContent = E.bases.length || '';
     mostraKpis();
     if (!(document.activeElement && document.activeElement.matches('#grade select, #grade input'))) $('#grade').innerHTML = E.bases.length ? gruposHtml() : '<p class="mut">Nenhum appserver.ini com appserver.exe encontrado nessa pasta.</p>';

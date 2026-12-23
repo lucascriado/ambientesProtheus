@@ -32,17 +32,18 @@
     </nav>
     <div class="lat-bloco">
       <div class="lat-tit"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Abrir o WebApp</div>
-      <span class="lat-rot">Abrir programas com</span>
-      <select id="abrirCom" title="Como os botões SIGAMDI, SIGACFG… e o campo livre abrem o Protheus"><option value="">Navegador (link direto)</option></select>
-      <div id="latNav" class="escondido" style="display:flex;flex-direction:column;gap:7px"><span class="lat-rot">Navegador do web-agent</span><select id="abrirNav" title="Parâmetro --browser do web-agent launch"><option value="">Padrão do Windows</option></select></div>
+      <div class="lat-campos">
+        <div class="lat-campo"><span class="lat-rot">Abrir programas com</span><select id="abrirCom" title="Como os botões SIGAMDI, SIGACFG… e o campo livre abrem o Protheus"><option value="">Navegador (link direto)</option></select></div>
+        <div id="latNav" class="lat-campo escondido"><span class="lat-rot">Navegador do web-agent</span><select id="abrirNav" title="Parâmetro --browser do web-agent launch"><option value="">Padrão do Windows</option></select></div>
+      </div>
       <div class="lat-dica" id="waDica"></div>
       <a class="lat-link" id="btnAddWa" title="Escolher um web-agent.exe de outra pasta (ex.: uma versão guardada em web-agent-1.1.1)">+ adicionar outro web-agent.exe</a>
     </div>
     <div class="lat-rodape">
       <div class="lat-maq" id="subtitulo">Sobe, desliga e atualiza as suas bases</div>
       <div class="lat-botoes">
-        <button class="icone-btn" id="btnTema" title="Alternar tema claro/escuro"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-        <button class="icone-btn" id="btnSair" title="Encerrar o app"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></button>
+        <button class="lat-acao" id="btnTema" title="Alternar tema claro/escuro"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Tema</span></button>
+        <button class="lat-acao perigo" id="btnSair" title="Encerrar o app"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg><span>Encerrar</span></button>
       </div>
     </div>
   </aside>
@@ -57,15 +58,26 @@
       <button class="btn pri" id="btnEscolherPasta">Escolher pasta…</button>
     </section>
     <div id="comPasta" class="escondido">
-      <div class="barra">
-        <span class="caminho" id="pastaBases"></span>
-        <span class="selo" id="arteSelo" title="Login do ARTE (arte.engpro.totvs.com.br): necessário para atualizar RPO e binários"></span>
-        <button class="btn peq" id="btnArteLogin2"></button>
-        <button class="btn peq" id="btnTrocarPasta">Trocar pasta</button>
-        <button class="btn peq" id="btnReler">Reler</button>
-        <span class="sep-barra"></span>
-        <button class="btn peq" id="btnExpTudo" title="Mostrar as bases de todas as releases">Expandir tudo</button>
-        <button class="btn peq" id="btnRecTudo" title="Recolher todas as releases (só os nomes)">Recolher tudo</button>
+      <div class="barra barra-bases">
+        <div class="barra-caminho">
+          <span class="caminho" id="pastaBases"></span>
+        </div>
+        <div class="barra-acoes">
+          <div class="barra-grupo">
+            <span class="selo" id="arteSelo" title="Login do ARTE (arte.engpro.totvs.com.br): necessário para atualizar RPO e binários"></span>
+            <button class="btn peq" id="btnArteLogin2"></button>
+          </div>
+          <span class="sep-barra" aria-hidden="true"></span>
+          <div class="barra-grupo">
+            <button class="btn peq" id="btnTrocarPasta">Trocar pasta</button>
+            <button class="btn peq" id="btnReler">Reler</button>
+          </div>
+          <span class="sep-barra" aria-hidden="true"></span>
+          <div class="barra-grupo barra-visao">
+            <button class="btn peq" id="btnExpTudo" title="Mostrar as bases de todas as releases">Expandir tudo</button>
+            <button class="btn peq" id="btnRecTudo" title="Recolher todas as releases (só os nomes)">Recolher tudo</button>
+          </div>
+        </div>
       </div>
       <div class="kpis" id="kpis"></div>
       <section class="card escondido" id="jobCard">
@@ -78,11 +90,16 @@
 
   <!-- ===================== ERROS ===================== -->
   <div id="abaErros" class="escondido">
-    <div class="barra">
-      <input type="text" id="errBusca" placeholder="Filtrar por mensagem, função ou fonte" spellcheck="false">
-      <select id="errBase" class="escondido" title="Base"></select>
-      <span class="mut" id="errInfo"></span>
-      <button class="btn peq" id="errReler">Reler</button>
+    <div class="barra barra-erros">
+      <div class="campo-busca">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="errBusca" placeholder="Filtrar por mensagem, função ou fonte" spellcheck="false">
+      </div>
+      <div class="barra-acoes">
+        <select id="errBase" class="escondido" title="Base"></select>
+        <span class="selo" id="errInfo"></span>
+        <button class="btn peq" id="errReler">Reler</button>
+      </div>
     </div>
     <div class="erros"><div class="err-lista" id="errLista"><p class="mut err-nada">Lendo os erros…</p></div><section class="card err-detalhe" id="errDetalhe"></section></div>
   </div>

@@ -7,7 +7,14 @@ import { carregaWebAgents } from './abrir.ts';
 import { ajustaOrigem, arteEstado, arteInfo, carregaRpos, detectar, mostraPasso, origem, renderAmb } from './nova.ts';
 import { fechaSplash, splashPasso } from './splash.ts';
 
-const tema = (t: string) => document.documentElement.setAttribute('data-theme', t);
+const ICO_SOL = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+const ICO_LUA = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const tema = (t: string) => {
+  document.documentElement.setAttribute('data-theme', t);
+  const escuro = t !== 'light';
+  $('#btnTema').innerHTML = `${escuro ? ICO_SOL : ICO_LUA}<span>${escuro ? 'Claro' : 'Escuro'}</span>`;
+  $('#btnTema').title = escuro ? 'Alternar para tema claro' : 'Alternar para tema escuro';
+};
 tema(store.get('tema', 'dark'));
 $('#btnTema').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; tema(t); store.set('tema', t); };
 

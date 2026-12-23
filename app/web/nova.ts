@@ -33,7 +33,7 @@ function checaPasso(p) {
 let det: any = null; // resposta de /api/detectar
 export async function detectar() {
   det = await api(`/api/detectar?raiz=${encodeURIComponent($('#raiz').value)}`);
-  $('#subtitulo').textContent = `Máquina ${det.computador} · usuário ${det.usuario}`;
+  $('#subtitulo').innerHTML = `<span class="lat-maq-item"><span class="lat-maq-k">Máquina</span><strong title="${esc(det.computador)}">${esc(det.computador)}</strong></span><span class="lat-maq-item"><span class="lat-maq-k">Usuário</span><strong title="${esc(det.usuario)}">${esc(det.usuario)}</strong></span>`;
   $('#dica_vscode').textContent = det.vscode ? 'Adiciona o servidor no servers.json do TDS' : 'TDS não encontrado nesta máquina — será pulado';
   if (!det.vscode) $('#o_vscode').checked = false;
   ajustaTipoBanco();
