@@ -1,0 +1,2 @@
+# guarda os arquivos byte a byte: os .bat precisam de CRLF e os .ps1 e testes, do fim de linha que tem
+* -text

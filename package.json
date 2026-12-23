@@ -1,0 +1,12 @@
+{
+  "name": "criador-ambientes",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning app/servidor/principal.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test \"testes/*.test.ts\"",
+    "tipos": "tsc -p tsconfig.json && tsc -p app/web/tsconfig.json"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}

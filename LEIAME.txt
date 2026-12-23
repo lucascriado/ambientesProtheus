@@ -1,0 +1,101 @@
+CRIADOR DE AMBIENTES PROTHEUS
+=============================
+
+Monta um ambiente Protheus completo: baixa do ARTE (arte.engpro.totvs.com.br) o AppServer,
+DBAccess, WebApp, web-agent, RPO D-1, dicionario, helps e menus da release escolhida
+(2410, 2510 ou 2610) e cria pastas, appserver.ini, dbaccess.ini (senha criptografada pelo
+dbaccesscfg), banco, ODBC, servicos do Windows, DBMonitor, TOTVS Monitor e VS Code (TDS).
+Tambem aceita binarios ja baixados (opcao "Arquivos locais").
+
+MINHAS BASES (aba inicial)
+Na primeira vez o app pergunta a pasta onde ficam as bases (ex.: C:\Ambientes) e le todos os
+appserver.ini e dbaccess.ini dentro dela: um card por base, com portas, ambientes, banco, RPO e
+data dos binarios. As bases ficam agrupadas por release; clique no titulo da release (ou em
+"Expandir tudo"/"Recolher tudo") para abrir/fechar o grupo. Fechado, mostra so os nomes.
+Em cada card:
+- Subir como servico (instala o servico se nao existir) ou Subir em console (abre as janelas
+  do DBAccess e do AppServer). "Passar para console/servico" troca o modo de uma base no ar.
+- Desligar (o DBAccess so para se nenhuma outra base ligada usar o mesmo).
+- Abrir WebApp (http://localhost:<porta TCP>/webapp) ou direto num programa: botoes prontos
+  ou campo livre (ex.: U_MEUPROG); os ultimos 8 programas ficam como atalho.
+  Na barra lateral, "Abrir programas com": navegador (link direto) ou uma versao do web-agent
+  instalada (achada em %LOCALAPPDATA%\Programs\web-agent* ou adicionada pelo botao), e o
+  navegador (padrao, Edge ou Chrome). Monta: web-agent.exe launch "URL" --browser="...".
+- Engrenagem no quadro "Abrir no WebApp": Parametros iniciais (programa, ambiente e, em
+  Configuracoes, "Usar o web-agent local" + porta, padrao 21021). E o mesmo tick da engrenagem
+  do WebApp, mandado na URL (?P=..&E=..&agent-port=..), sem passar pela tela do Protheus.
+- Configurar: editar appserver.ini e dbaccess.ini no proprio app (Ctrl+S salva; mantem a
+  codificacao e o fim de linha; cada gravacao guarda copia .bak_editor_<data>, restauravel em
+  "Versoes anteriores"; "Salvar e reiniciar a base" quando ela esta no ar).
+- Atualizar RPO (D-1) e Atualizar binarios pelo ARTE, conforme a release escolhida no card.
+  A base para e volta no mesmo modo (servico ou console).
+  No RPO da para escolher o RPO D-1 padrao ou o da automacao do ARTE
+  (engenharia/automacao/repositorio), por pais (arg, bol, bra, chi, col, mex, par, per) e pasta
+  (d1, d1_tss). A escolha fica lembrada por base; na criacao tambem da para escolher.
+  Em "Atualizar binarios" da para escolher a versao do AppServer: das guardadas no ARTE (builds)
+  ou da pasta next (proximas versoes, ainda nao liberadas). Nesses casos troca so o AppServer.
+- Gravar / Restaurar base limpa (SQL Server: <banco>_LIMPA.bak na pasta de backup padrao;
+  Postgres: banco <banco>_LIMPA). Login: senha do dbaccess.ini; se falhar, login do Windows
+  (SQL Server) ou %APPDATA%\postgresql\pgpass.conf (Postgres).
+Configuracao (pasta e releases): %APPDATA%\CriadorAmbientes\bases.json
+
+ERROS (aba Erros)
+Mostra os erros que o Protheus grava em <RootPath>\fw_error_log (o "erro_<data>_<n>.log" que o SmartClient cita):
+mensagem, fonte e linha, pilha de chamadas, variaveis de cada funcao e tabelas abertas, com busca.
+A pasta sai do appserver.ini de cada base; nao precisa configurar. Erro novo aparece sozinho e gera um aviso.
+O app so le os logs, nunca altera nem apaga.
+
+INSTALACAO (uma vez por maquina)
+1. Descompacte a pasta CriadorAmbientes onde quiser (ex.: C:\Ambientes\CriadorAmbientes).
+   Se o Windows marcar os arquivos como "baixados da internet": botao direito no .zip >
+   Propriedades > Desbloquear, ANTES de descompactar.
+2. Opcional, recomendado: deixar o app sempre ligado (inicia no logon, sem pedir UAC):
+   de dois cliques em "Instalar - sempre ligado.bat" (pede administrador uma vez).
+   Cria o atalho "Criador de Ambientes" na Area de Trabalho -> http://localhost:18150
+   Para desfazer:  CriadorAmbientes.bat remover
+   Sem isso, abra pelo CriadorAmbientes.bat (pede administrador; mantenha a janela preta aberta).
+
+COMO USAR
+1. Abra o app (atalho ou CriadorAmbientes.bat).
+2. Passo "Binarios": "Baixar do ARTE" > clique em "Login do ARTE" (usuario e senha do ARTE,
+   so na primeira vez) > escolha a release > "Verificar no ARTE".
+   No campo "AppServer" da para usar o da release, o de uma pasta da maquina ou uma versao
+   da pasta next do ARTE.
+3. Siga os passos (banco, ambientes, portas), clique em Validar e depois em Criar ambiente.
+   A primeira base de cada release baixa ~1,1 GB; as seguintes usam o cache (so o RPO D-1
+   muda todo dia).
+
+REQUISITOS
+- Windows 10/11 com PowerShell 5.1 (ja vem no Windows) e usuario administrador da maquina.
+- Node.js 22.18 ou mais novo:  winget install OpenJS.NodeJS.LTS
+- Acesso ao ARTE (rede TOTVS / VPN) e login proprio no ARTE.
+- SQL Server com sqlcmd (ferramentas de linha de comando), ou PostgreSQL, na maquina.
+- Driver ODBC 64 bits do banco (ODBC Driver 17/18 for SQL Server ou psqlODBC ANSI).
+- Espaco em disco: ~1,5 GB de cache + ~2 GB por ambiente criado.
+- Opcional: VS Code com a extensao TOTVS (TDS) para registrar o servidor;
+  7-Zip apenas para backups em .7z/.rar.
+
+ONDE FICAM AS COISAS
+Login do ARTE ... %APPDATA%\CriadorAmbientes\arte.cred.xml (criptografado, so o seu usuario le)
+Cache ARTE ...... %LOCALAPPDATA%\CriadorAmbientes\cache
+Releases ........ app\arte-releases.json (release nova = copiar um bloco)
+
+O QUE E CRIADO (exemplo: nome R2510, raiz C:\Ambientes)
+C:\Ambientes\R2510\Protheus\apo                  RPO (tttm120.rpo) e custom.rpo
+C:\Ambientes\R2510\Protheus\bin\appserver        AppServer + appserver.ini + webapp.dll
+C:\Ambientes\R2510\Protheus\bin\web-agent        instalador do web-agent
+C:\Ambientes\R2510\TotvsDbaccess\windows         DBAccess + dbaccess.ini + dbmonitor.ini
+C:\Ambientes\R2510\protheus_data[_<ambiente>]    RootPath: system (menus) e systemload
+                                                 (dicionario sxsbra.txt/sx2.unq e helps)
+C:\Ambientes\R2510\AMBIENTE_R2510.txt            ficha com portas, servicos e URLs
+Servicos: TOTVS-Appserver12-R2510 e TOTVS-DBAccess-R2510
+VS Code: servidor R2510 no %USERPROFILE%\.totvsls\servers.json (backup feito antes)
+
+OBSERVACOES
+- Bancos SQL Server novos sao criados com collation Latin1_General_BIN;
+  Postgres com ENCODING WIN1252 e LC_COLLATE/LC_CTYPE C.
+- Se a criacao parar com erro, o que ja foi feito fica no lugar (veja o log na tela).
+- O app so aceita acesso da propria maquina (localhost + token).
+- Para atualizar o RPO de uma base existente pelo ARTE (sem o Painel de Bases):
+  powershell -ExecutionPolicy Bypass -File app\arte.ps1 -Acao trocar-rpo -Release 2510 -Servico TOTVS-Appserver12-R2510
+  (como administrador; o RPO anterior fica como .bak)

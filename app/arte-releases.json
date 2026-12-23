@@ -1,0 +1,36 @@
+{
+  "_leia": "Caminhos no ARTE (https://arte.engpro.totvs.com.br/). '*' no nome = arquivo de nome mais curto que casar; {latest,published} = o mais recente das duas pastas. Release nova = copiar um bloco. rpoPorAmbiente = RPO proprio de um ambiente (nome da secao no appserver.ini), no lugar do RPO da release.",
+  "rpoPorAmbiente": {
+    "Base_Congelada": "engenharia/automacao/repositorio/bra/12.1.2610/d1/tttm120.rpo"
+  },
+  "comum": {
+    "dbaccess": "tec/dbaccess/windows/64/{latest,published}/dbaccess.zip",
+    "webagent": "tec/web-agent/windows/64/{latest,published}/web-agent.zip"
+  },
+  "releases": {
+    "2410": {
+      "appserver": "tec/appserver/panthera_onca/windows/64/{latest,published}/appserver.zip",
+      "webapp": "tec/smartclientwebapp/panthera_onca/windows/64/{latest,published}/smartclientwebapp.zip",
+      "rpo": "protheus/padrao/builds/12.1.2410/latest/repositorio/panthera_onca/tttm120.rpo",
+      "dicionario": "protheus/padrao/builds/12.1.2410/published/dicionario/dicionario_de_dados/completo/BRA-DICIONARIOS_COMPL*.ZIP",
+      "help": "protheus/padrao/builds/12.1.2410/published/dicionario/help_de_campo/completo/BRA-HELPS_COMPL*.ZIP",
+      "menus": "protheus/padrao/builds/12.1.2410/published/dicionario/menus/BRA-MENUS*.ZIP"
+    },
+    "2510": {
+      "appserver": "tec/appserver/panthera_onca/windows/64/{latest,published}/appserver.zip",
+      "webapp": "tec/smartclientwebapp/panthera_onca/windows/64/{latest,published}/smartclientwebapp.zip",
+      "rpo": "protheus/padrao/builds/12.1.2510/latest/repositorio/panthera_onca/tttm120.rpo",
+      "dicionario": "protheus/padrao/builds/12.1.2510/published/dicionario/dicionario_de_dados/completo/BRA-DICIONARIOS_COMPL*.ZIP",
+      "help": "protheus/padrao/builds/12.1.2510/published/dicionario/help_de_campo/completo/BRA-HELPS_COMPL*.ZIP",
+      "menus": "protheus/padrao/builds/12.1.2510/published/dicionario/menus/BRA-MENUS*.ZIP"
+    },
+    "2610": {
+      "appserver": "tec/appserver/release26/windows/64/{latest,published}/appserver.zip",
+      "webapp": "tec/smartclientwebapp/release26/windows/64/{latest,published}/smartclientwebapp.zip",
+      "rpo": "protheus/padrao/next/repositorio/release26/tttm120.rpo",
+      "dicionario": "protheus/padrao/builds/12.1.2610/published/dicionario/dicionario_de_dados/completo/BRA-DICIONARIOS_COMPL*.ZIP",
+      "help": "protheus/padrao/builds/12.1.2610/published/dicionario/help_de_campo/completo/BRA-HELPS_COMPL*.ZIP",
+      "menus": "protheus/padrao/builds/12.1.2610/published/dicionario/menu/BRA-MENUS*.ZIP"
+    }
+  }
+}

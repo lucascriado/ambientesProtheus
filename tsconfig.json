@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "es2024", "module": "nodenext", "lib": ["es2024"], "types": ["node"],
+    "strict": true, "noEmit": true, "skipLibCheck": true,
+    "allowImportingTsExtensions": true, "erasableSyntaxOnly": true, "verbatimModuleSyntax": true, "noUnusedLocals": true
+  },
+  "include": ["app/servidor/*.ts", "testes/*.ts"]
+}

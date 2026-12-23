@@ -1,0 +1,8 @@
+node_modules/
+*.log
+*.bak
+.env*
+
+# configuracao de cada maquina
+.claude/
+CLAUDE.md

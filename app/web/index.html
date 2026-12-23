@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bases Protheus</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322b8cf' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M12 8v8M8 12h8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/web/estilo.css">
+</head>
+<body>
+<div id="splash" class="splash" title="Clique para pular">
+  <div class="splash-orbe o1"></div><div class="splash-orbe o2"></div><div class="splash-orbe o3"></div>
+  <div class="splash-grade"></div>
+  <span class="splash-pular">clique para pular</span>
+  <div class="splash-centro">
+    <svg class="splash-logo" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="gSplash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+      <path class="c1" d="M32 8 56 20 32 32 8 20Z"/><path class="c2" d="M8 31 32 43 56 31"/><path class="c3" d="M8 42 32 54 56 42"/></svg>
+    <h1 class="splash-titulo">Bases <span>Protheus</span></h1>
+    <p class="splash-sub">Crie, suba e mantenha os seus ambientes de teste em poucos cliques</p>
+    <div class="splash-barra"><i id="splashBarra"></i></div>
+    <div class="splash-status" id="splashStatus">Iniciando…</div>
+  </div>
+  <div class="splash-rodape"><span>AppServer</span><i></i><span>DBAccess</span><i></i><span>WebApp</span><i></i><span>ARTE</span></div>
+</div>
+<div class="app">
+  <aside class="lateral">
+    <div class="marca"><div class="logo"><svg viewBox="0 0 64 64" width="24" height="24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8 56 20 32 32 8 20Z"/><path d="M8 31 32 43 56 31"/><path d="M8 42 32 54 56 42"/></svg></div><div><b>Bases Protheus</b><span>Ambientes de teste TOTVS</span></div></div>
+    <nav class="abas">
+      <button class="aba" data-aba="bases"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Minhas bases<span class="cont" id="contBases"></span></button>
+      <button class="aba" data-aba="nova"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Nova base</button>
+      <button class="aba" data-aba="erros"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Erros<span class="cont" id="contErros" title="Erros novos"></span></button>
+    </nav>
+    <div class="lat-bloco">
+      <div class="lat-tit"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Abrir o WebApp</div>
+      <span class="lat-rot">Abrir programas com</span>
+      <select id="abrirCom" title="Como os botões SIGAMDI, SIGACFG… e o campo livre abrem o Protheus"><option value="">Navegador (link direto)</option></select>
+      <div id="latNav" class="escondido" style="display:flex;flex-direction:column;gap:7px"><span class="lat-rot">Navegador do web-agent</span><select id="abrirNav" title="Parâmetro --browser do web-agent launch"><option value="">Padrão do Windows</option></select></div>
+      <div class="lat-dica" id="waDica"></div>
+      <a class="lat-link" id="btnAddWa" title="Escolher um web-agent.exe de outra pasta (ex.: uma versão guardada em web-agent-1.1.1)">+ adicionar outro web-agent.exe</a>
+    </div>
+    <div class="lat-rodape">
+      <div class="lat-maq" id="subtitulo">Sobe, desliga e atualiza as suas bases</div>
+      <div class="lat-botoes">
+        <button class="icone-btn" id="btnTema" title="Alternar tema claro/escuro"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button class="icone-btn" id="btnSair" title="Encerrar o app"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></button>
+      </div>
+    </div>
+  </aside>
+  <main class="wrap">
+  <header class="topo"><div><h1 id="tituloAba">Minhas bases</h1><div class="sub" id="subAba"></div></div></header>
+
+  <!-- ===================== MINHAS BASES ===================== -->
+  <div id="abaBases" class="escondido">
+    <section class="card vazio escondido" id="semPasta">
+      <h2>Onde estão as suas bases?</h2>
+      <p class="desc">Escolha a pasta onde ficam os ambientes (ex.: C:\Ambientes). O app lê todos os appserver.ini e dbaccess.ini dentro dela e monta um card por base.</p>
+      <button class="btn pri" id="btnEscolherPasta">Escolher pasta…</button>
+    </section>
+    <div id="comPasta" class="escondido">
+      <div class="barra">
+        <span class="caminho" id="pastaBases"></span>
+        <span class="selo" id="arteSelo" title="Login do ARTE (arte.engpro.totvs.com.br): necessário para atualizar RPO e binários"></span>
+        <button class="btn peq" id="btnArteLogin2"></button>
+        <button class="btn peq" id="btnTrocarPasta">Trocar pasta</button>
+        <button class="btn peq" id="btnReler">Reler</button>
+        <span class="sep-barra"></span>
+        <button class="btn peq" id="btnExpTudo" title="Mostrar as bases de todas as releases">Expandir tudo</button>
+        <button class="btn peq" id="btnRecTudo" title="Recolher todas as releases (só os nomes)">Recolher tudo</button>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <section class="card escondido" id="jobCard">
+        <div class="topo"><span class="ic" id="jobIc"></span><h2 id="jobTitulo"></h2><button class="btn peq" id="btnFecharJob">Fechar</button></div>
+        <pre class="log" id="jobLog"></pre>
+      </section>
+      <div class="grade" id="grade"></div>
+    </div>
+  </div>
+
+  <!-- ===================== ERROS ===================== -->
+  <div id="abaErros" class="escondido">
+    <div class="barra">
+      <input type="text" id="errBusca" placeholder="Filtrar por mensagem, função ou fonte" spellcheck="false">
+      <select id="errBase" class="escondido" title="Base"></select>
+      <span class="mut" id="errInfo"></span>
+      <button class="btn peq" id="errReler">Reler</button>
+    </div>
+    <div class="erros"><div class="err-lista" id="errLista"><p class="mut err-nada">Lendo os erros…</p></div><section class="card err-detalhe" id="errDetalhe"></section></div>
+  </div>
+
+  <!-- ===================== NOVA BASE ===================== -->
+  <div id="abaNova" class="escondido">
+  <div class="passos" id="passos"></div>
+
+  <!-- 1 identificacao -->
+  <section class="card" data-passo="0">
+    <h2>Identificação</h2>
+    <p class="desc">Nome do ambiente. Ele vira o nome da pasta, dos serviços (TOTVS-Appserver12-<i>NOME</i> / TOTVS-DBAccess-<i>NOME</i>) e do servidor no VS Code.</p>
+    <div class="campos">
+      <div class="campo"><label>Nome do ambiente</label><input type="text" id="nome" placeholder="ex.: R2510" maxlength="30"></div>
+      <div class="campo"><label>Pasta raiz</label><div class="arquivo"><input type="text" id="raiz" value="C:\Ambientes"><button class="btn peq" data-escolher="raiz" data-tipo="pasta">…</button></div>
+        <div class="dica" id="destino"></div></div>
+    </div>
+  </section>
+
+  <!-- 2 binarios -->
+  <section class="card" data-passo="1">
+    <h2>Binários</h2>
+    <p class="desc">De onde vêm o AppServer, o DBAccess, o WebApp, o web-agent e o RPO.</p>
+    <div class="checks" style="margin-bottom:16px">
+      <label class="check"><input type="radio" name="origem" value="arte" checked><div><b>Baixar do ARTE</b><span>Tudo da release escolhida, RPO D-1 (ou o da automação), dicionário e helps (systemload) e menus (system)</span></div></label>
+      <label class="check"><input type="radio" name="origem" value="local"><div><b>Arquivos locais</b><span>Apontar pastas e arquivos já baixados e descompactados</span></div></label>
+    </div>
+    <div id="blocoArte">
+      <div class="campos">
+        <div class="campo"><label>Release</label><select id="arte_release"></select></div>
+        <div class="campo"><label>Login do ARTE</label><div style="display:flex;gap:8px;align-items:center"><span id="arte_login" class="mut">verificando…</span><button class="btn peq" id="btnArteLogin">Login do ARTE</button></div></div>
+        <div class="campo"><label>&nbsp;</label><button class="btn" id="btnArteInfo">Verificar no ARTE</button></div>
+        <div class="campo"><label>AppServer</label><select id="arte_appOrigem"><option value="arte">Do ARTE</option><option value="next">Da pasta next do ARTE (escolher versão)</option><option value="local">De uma pasta desta máquina</option></select></div>
+        <div class="campo"><label>RPO</label><div style="display:flex;gap:8px"><select id="arte_rpoPais" title="País da pasta da automação" style="width:auto"><option value="bra">bra</option></select><select id="arte_rpoOrigem" title="De onde vem o RPO" style="flex:1;min-width:0"><option value="">D-1 da release</option></select></div></div>
+        <div class="campo full escondido" id="campoAppNext"><label>Versão do AppServer (pasta next)</label><select id="arte_appNext"></select>
+          <div class="status-bin mut">Versões ainda não liberadas oficialmente. Só o AppServer vem da next; o resto continua o da release. Atenção: um RPO convertido por um AppServer mais novo não abre em versão anterior.</div></div>
+        <div class="campo full escondido" id="campoAppLocal"><label>Pasta do AppServer a usar</label><div class="arquivo"><input type="text" id="bin_appLocal" placeholder="pasta com o appserver.exe (ex.: os binários da 2610 descompactados)"><button class="btn peq" data-escolher="bin_appLocal" data-tipo="pasta">Selecionar</button></div>
+          <div class="status-bin mut">Copia tudo dessa pasta, menos os INIs, logs, dumps e RPOs. O resto (DBAccess, RPO D-1, dicionário…) continua vindo do ARTE; a webapp.dll também, se a pasta não tiver uma.</div></div>
+      </div>
+      <div class="tabela-wrap" style="margin-top:14px"><table>
+        <thead><tr><th>Peça</th><th>Versão / arquivo</th><th>Data no ARTE</th><th>Tamanho</th><th>Cache</th></tr></thead>
+        <tbody id="tbArte"><tr><td colspan="5" class="mut">Clique em “Verificar no ARTE”.</td></tr></tbody>
+      </table></div>
+      <div class="dica mut" id="arte_cache" style="font-size:12px;margin-top:8px"></div>
+    </div>
+    <div class="campos" id="blocoLocal">
+      <div class="campo full"><label>Pasta do AppServer</label><div class="arquivo"><input type="text" id="bin_appserver" placeholder="pasta com appserver.exe"><button class="btn peq" data-escolher="bin_appserver" data-tipo="pasta">Selecionar</button></div><div class="status-bin" id="st_appserver"></div></div>
+      <div class="campo full"><label>Pasta do DBAccess</label><div class="arquivo"><input type="text" id="bin_dbaccess" placeholder="pasta com dbaccess64.exe"><button class="btn peq" data-escolher="bin_dbaccess" data-tipo="pasta">Selecionar</button></div><div class="status-bin" id="st_dbaccess"></div></div>
+      <div class="campo full"><label>RPO</label><div class="arquivo"><input type="text" id="bin_rpo" placeholder="arquivo .rpo"><button class="btn peq" data-escolher="bin_rpo" data-tipo="arquivo" data-filtro="RPO (*.rpo)|*.rpo">Selecionar</button></div><div class="status-bin" id="st_rpo"></div></div>
+      <div class="campo full"><label>webapp.dll</label><div class="arquivo"><input type="text" id="bin_webapp" placeholder="opcional — arquivo webapp.dll"><button class="btn peq" data-escolher="bin_webapp" data-tipo="arquivo" data-filtro="webapp.dll|webapp.dll|DLL (*.dll)|*.dll">Selecionar</button></div><div class="status-bin" id="st_webapp"></div></div>
+      <div class="campo full"><label>Web-agent</label><div class="arquivo"><input type="text" id="bin_webagent" placeholder="opcional — instalador do web-agent"><button class="btn peq" data-escolher="bin_webagent" data-tipo="arquivo" data-filtro="Instalador (*.exe;*.msi;*.zip)|*.exe;*.msi;*.zip|Todos (*.*)|*.*">Selecionar</button></div><div class="status-bin" id="st_webagent"></div></div>
+    </div>
+    <div class="campos" style="margin-top:14px">
+      <div class="campo full"><label>RPO custom</label><div class="arquivo"><input type="text" id="bin_rpoCustom" placeholder="opcional — custom.rpo"><button class="btn peq" data-escolher="bin_rpoCustom" data-tipo="arquivo" data-filtro="RPO (*.rpo)|*.rpo">Selecionar</button></div><div class="status-bin" id="st_rpoCustom"></div></div>
+    </div>
+  </section>
+
+  <!-- 3 banco -->
+  <section class="card" data-passo="2">
+    <h2>Banco de dados</h2>
+    <p class="desc">Servidor de banco que o DBAccess vai usar. O usuário e a senha vão para o dbaccess.ini (criptografados pelo dbaccesscfg) e para o ODBC.</p>
+    <div class="campos">
+      <div class="campo"><label>Tipo</label><select id="db_tipo"><option value="MSSQL">SQL Server</option><option value="POSTGRES">PostgreSQL</option></select></div>
+      <div class="campo"><label>Servidor</label><input type="text" id="db_servidor" value="localhost"><div class="dica" id="db_dica"></div></div>
+      <div class="campo" id="campoPorta"><label>Porta</label><input type="number" id="db_porta" value="5432"></div>
+      <div class="campo"><label>Usuário</label><input type="text" id="db_usuario" value="sa"></div>
+      <div class="campo"><label>Senha</label><input type="password" id="db_senha"></div>
+      <div class="campo" id="campoAuth"><label>Criar/restaurar com</label><select id="db_auth"><option value="0">o usuário acima</option><option value="1">autenticação do Windows</option></select></div>
+      <div class="campo full"><button class="btn" id="btnTestaBanco"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Testar conexão</button> <span id="st_banco" style="margin-left:8px;font-size:13px"></span></div>
+    </div>
+  </section>
+
+  <!-- 4 ambientes -->
+  <section class="card" data-passo="3">
+    <h2>Ambientes</h2>
+    <p class="desc">Cada linha vira uma seção no appserver.ini, um alias no DBAccess, um DSN ODBC e um banco. Ex.: um para Brasil e outro para Argentina.</p>
+    <div class="tabela-wrap"><table>
+      <thead><tr><th>Ambiente</th><th>Alias</th><th>Banco</th><th>Banco é…</th><th>Backup</th><th class="col-rest">Porta REST</th><th></th></tr></thead>
+      <tbody id="tbAmb"></tbody>
+    </table></div>
+    <button class="btn peq" id="btnAddAmb" style="margin-top:8px">+ Adicionar ambiente</button>
+  </section>
+
+  <!-- 5 portas e opcoes -->
+  <section class="card" data-passo="4">
+    <h2>Portas e opções</h2>
+    <p class="desc">Portas sugeridas automaticamente entre as livres (nem em uso nem declaradas em outros INIs).</p>
+    <div class="campos">
+      <div class="campo"><label>TCP do AppServer</label><input type="number" id="p_tcp"></div>
+      <div class="campo"><label>WebApp antigo [WEBAPP]</label><input type="number" id="p_webapp"><div class="dica">AppServer novo: WebApp em TCP/webapp</div></div>
+      <div class="campo"><label>DBAccess</label><input type="number" id="p_dbaccess"></div>
+      <div class="campo"><label>&nbsp;</label><button class="btn" id="btnSugerir">Sugerir portas livres</button></div>
+      <div class="campo"><label>Servidor de licenças</label><input type="text" id="lic_servidor" value="srvw01.itmil.com.br"></div>
+      <div class="campo"><label>Porta de licenças</label><input type="number" id="lic_porta" value="5558"></div>
+      <div class="campo"><label>Includes (VS Code)</label><input type="text" id="includes" value="C:\Includes"></div>
+      <div class="campo"><label>Início dos serviços</label><select id="inicioServico"><option value="Manual">Manual</option><option value="Automatic">Automático</option></select></div>
+    </div>
+    <h2 style="margin-top:20px;font-size:14px">O que fazer</h2>
+    <div class="checks" style="margin-top:10px">
+      <label class="check"><input type="checkbox" id="o_odbc" checked><div><b>ODBC</b><span>DSN de sistema 64 bits para cada alias</span></div></label>
+      <label class="check"><input type="checkbox" id="o_servicos" checked><div><b>Serviços do Windows</b><span>appserver -install e dbaccess64 -install</span></div></label>
+      <label class="check"><input type="checkbox" id="o_iniciar" checked><div><b>Iniciar e testar</b><span>Sobe os serviços e espera o AppServer responder</span></div></label>
+      <label class="check"><input type="checkbox" id="o_rest"><div><b>REST</b><span>Um socket HTTP por ambiente (porta na tabela de ambientes)</span></div></label>
+      <label class="check"><input type="checkbox" id="o_dbmonitor" checked><div><b>DBMonitor</b><span>dbmonitor.ini apontando para o DBAccess novo</span></div></label>
+      <label class="check"><input type="checkbox" id="o_vscode" checked><div><b>VS Code (TDS)</b><span id="dica_vscode">Adiciona o servidor no servers.json</span></div></label>
+      <label class="check"><input type="checkbox" id="o_totvsMonitor"><div><b>TOTVS Monitor</b><span>Adiciona a conexão no INI do SmartClient/TOTVS Monitor</span></div></label>
+    </div>
+    <div class="campo full escondido" id="campoSmart" style="margin-top:12px"><label>Pasta do SmartClient / TOTVS Monitor</label><div class="arquivo"><input type="text" id="pastaSmartclient"><button class="btn peq" data-escolher="pastaSmartclient" data-tipo="pasta">Selecionar</button></div></div>
+  </section>
+
+  <!-- 6 revisao -->
+  <section class="card" data-passo="5">
+    <h2>Revisão</h2>
+    <p class="desc">Confira e valide. A validação testa o banco, as portas, os serviços e os arquivos antes de mexer em qualquer coisa.</p>
+    <dl class="resumo" id="resumo"></dl>
+    <ul class="lista-msg" id="validacao"></ul>
+    <div class="nav" style="margin-top:14px"><span></span><div style="display:flex;gap:8px"><button class="btn" id="btnValidar">Validar</button><button class="btn pri" id="btnCriar" disabled>Criar ambiente</button></div></div>
+  </section>
+
+  <!-- 7 progresso -->
+  <section class="card escondido" id="secProgresso">
+    <h2 id="tituloProg">Criando o ambiente…</h2>
+    <p class="desc">Não feche a janela do app enquanto a criação estiver rodando.</p>
+    <div class="progresso"><ul class="etapas" id="etapas"></ul><pre class="log" id="log"></pre></div>
+    <div class="final" id="final"><span class="msg" id="finalMsg"></span>
+      <button class="btn" id="btnPasta">Abrir pasta</button>
+      <button class="btn pri" id="btnWebapp">Abrir WebApp</button>
+      <button class="btn" id="btnNovo">Criar outro</button>
+    </div>
+  </section>
+
+  <div class="nav" id="navPassos"><button class="btn" id="btnVoltar">← Voltar</button><button class="btn pri" id="btnAvancar">Avançar →</button></div>
+  </div>
+  </main>
+</div>
+<dialog class="dlg" id="dlgBin">
+  <h3 id="dlgBinTitulo">Atualizar binários</h3>
+  <div class="mut" id="dlgBinDesc"></div>
+  <div class="checks">
+    <label class="check"><input type="radio" name="binOrigem" value="arte" checked><div><b>AppServer do ARTE</b><span>O da release da base</span></div></label>
+    <label class="check"><input type="radio" name="binOrigem" value="local"><div><b>AppServer desta máquina</b><span>De uma pasta que você já tem (ex.: binários da 2610 descompactados)</span></div></label>
+    <label class="check"><input type="radio" name="binOrigem" value="versao"><div><b>Escolher uma versão do AppServer</b><span>Lista as versões guardadas no ARTE, inclusive as antigas</span></div></label>
+    <label class="check"><input type="radio" name="binOrigem" value="next"><div><b>Escolher uma versão da pasta next</b><span>As próximas versões do AppServer, ainda não liberadas oficialmente</span></div></label>
+  </div>
+  <div class="campo escondido" id="dlgBinVersao"><label>Versão do AppServer</label><select id="bin_dlgVersao"></select>
+    <div class="status-bin mut">Troca só o AppServer: o DBAccess e o web-agent ficam como estão. A webapp.dll só muda se vier no pacote da versão. Atenção: um RPO já convertido por um AppServer mais novo não abre em versão anterior.</div></div>
+  <div class="campo escondido" id="dlgBinPasta"><label>Pasta do AppServer a usar</label><div class="arquivo"><input type="text" id="bin_dlgLocal" placeholder="pasta com o appserver.exe"><button class="btn peq" data-escolher="bin_dlgLocal" data-tipo="pasta">Selecionar</button></div>
+    <div class="status-bin mut">Copia tudo dessa pasta, menos os INIs, logs, dumps e RPOs. Os arquivos atuais ficam em *_bak_binarios.</div></div>
+  <div class="rodape"><button class="btn" id="dlgBinCancelar">Cancelar</button><button class="btn pri" id="dlgBinOk">Atualizar</button></div>
+</dialog>
+<dialog class="dlg" id="dlgRpo">
+  <h3 id="dlgRpoTitulo">Atualizar o RPO</h3>
+  <div class="mut">O RPO atual fica como .bak. Fontes compilados nele serão perdidos. Se a base estiver no ar, ela para e volta sozinha.</div>
+  <div class="campo"><label>País (pasta da automação)</label><select id="rpo_dlgPais"></select></div>
+  <div class="campo"><label>RPO a usar</label><select id="rpo_dlgOrigem"></select>
+    <div class="status-bin mut">“Automação” = engenharia/automacao/repositorio/&lt;país&gt;/12.1.&lt;release&gt;/&lt;pasta&gt;/tttm120.rpo no ARTE.</div></div>
+  <div class="rodape"><button class="btn" id="dlgRpoCancelar">Cancelar</button><button class="btn pri" id="dlgRpoOk">Atualizar</button></div>
+</dialog>
+<dialog class="dlg wa-par" id="dlgWa">
+  <div class="wa-logo"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><h3 id="wpTitulo" style="margin:0">Parâmetros iniciais</h3><div class="mut" id="wpSub"></div></div></div>
+  <div class="campo"><label>Programa inicial</label><input type="text" id="wp_prog" list="wp_progs" spellcheck="false" autocomplete="off"><datalist id="wp_progs"></datalist></div>
+  <div class="campo"><label>Ambiente no servidor</label><select id="wp_amb"></select></div>
+  <details class="wa-cfg" id="wp_cfg">
+    <summary><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Configurações</summary>
+    <div class="wa-cfg-corpo">
+      <label class="check"><input type="checkbox" id="wp_agente"><div><b>Usar o web-agent local</b><span>O mesmo tick da engrenagem do WebApp. Vale para todas as bases.</span></div></label>
+      <div class="linha-porta" id="wp_linhaPorta"><label for="wp_porta">Porta do web-agent</label><input type="number" id="wp_porta" min="1" max="65535" value="21021"><span class="mut" id="wp_waEstado"></span></div>
+      <div class="mut" id="wp_nota"></div>
+    </div>
+  </details>
+  <div class="wa-url" id="wp_url"></div>
+  <div class="rodape"><button class="btn" id="wpCancelar">Cancelar</button><button class="btn" id="wpSalvar" title="Grava as configurações sem abrir">Salvar</button><button class="btn pri" id="wpOk">Abrir</button></div>
+</dialog>
+<dialog class="dlg ini" id="dlgIni">
+  <div class="ini-topo">
+    <span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+    <h3 id="iniTitulo">Editar INI</h3>
+    <div class="ini-abas" id="iniAbas"><button data-qual="appserver">appserver.ini</button><button data-qual="dbaccess">dbaccess.ini</button></div>
+    <button class="icone-btn" id="iniFechar" title="Fechar (Esc)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="ini-barra">
+    <span class="cam" id="iniCaminho"></span><a class="lat-link" id="iniPasta">abrir pasta</a>
+    <input type="text" id="iniBusca" placeholder="Procurar (Enter)" spellcheck="false">
+    <select id="iniVersoes" title="Cópias guardadas deste INI (.bak)"><option value="">Versões anteriores…</option></select>
+  </div>
+  <div class="ed"><div class="gut" id="iniGut"></div><pre id="iniPre" aria-hidden="true"></pre><textarea id="iniTxt" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off"></textarea></div>
+  <div class="ini-rodape">
+    <span class="ini-info" id="iniInfo"></span>
+    <button class="btn" id="iniDesfazer">Desfazer alterações</button>
+    <button class="btn" id="iniSalvar" title="Ctrl+S">Salvar</button>
+    <button class="btn pri" id="iniSalvarReiniciar">Salvar e reiniciar a base</button>
+  </div>
+</dialog>
+<div class="toasts" id="toasts"></div>
+
+<script type="module" src="/web/principal.ts"></script>
+</body>
+</html>
