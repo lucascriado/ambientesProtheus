@@ -1,8 +1,41 @@
 node_modules/
-*.log
-*.bak
-.env*
 
-# configuracao de cada maquina
+# Senhas e logins. O app grava fora daqui (%APPDATA%\CriadorAmbientes); isto protege contra copias.
+*.cred.xml
+*cred*.xml
+.env*
+pgpass.conf
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Configuracao e dados das bases (os INIs do Protheus guardam senha)
+bases.json
+servers.json
+*.ini
+*.ini.*
+*.bak
+*.bak_*
+AMBIENTE_*.txt
+*.dsn
+*.reg
+
+# Logs trazem conteudo de variaveis e tabelas
+*.log
+fw_error_log/
+
+# Binarios, RPO e backups
+*.rpo
+*.zip
+*.7z
+*.rar
+*.exe
+*.dll
+*.dump
+*.mdf
+*.ldf
+
+# Configuracao de cada maquina
 .claude/
 CLAUDE.md
