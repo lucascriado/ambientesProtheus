@@ -212,6 +212,18 @@ body { min-height: 100vh; background:
 .lat-acao:active { transform: translateY(1px); }
 .lat-acao.perigo:hover { border-color: var(--err); color: var(--err); background: color-mix(in srgb, var(--err) 8%, var(--card)); }
 .lat-acao svg.i { width: 15px; height: 15px; flex: none; }
+.lat-upd { position: relative; width: 100%; height: 34px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--borda); background: var(--card); color: var(--txt2); cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; transition: color .15s, border-color .15s, background .15s, box-shadow .15s; }
+.lat-upd:hover { color: var(--txt); border-color: var(--txt3); background: var(--card2); }
+.lat-upd-esq { display: inline-flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; }
+.lat-upd-esq span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lat-upd svg.i { width: 14px; height: 14px; flex: none; }
+.lat-upd-badge { font: 650 10.5px var(--mono); padding: 1px 6px; border-radius: 999px; background: var(--card2); color: var(--txt3); flex: none; }
+.lat-upd-badge:empty { display: none; }
+.lat-upd.ok .lat-upd-esq svg.i { color: var(--ok); }
+.lat-upd.novo { border-color: color-mix(in srgb, var(--acc) 55%, var(--borda)); background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 15%, var(--card)), var(--card)); color: var(--txt); box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 18%, transparent); }
+.lat-upd.novo svg.i { color: var(--acc); }
+.lat-upd.novo .lat-upd-badge { background: var(--acc); color: var(--acc-txt); }
+.lat-upd.novo:hover { border-color: var(--acc); }
 
 .wrap { max-width: 1500px; width: 100%; margin: 0 auto; padding: 30px 36px 80px; }
 header.topo { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
@@ -334,6 +346,9 @@ dialog.dlg.ini[open] { display: flex; flex-direction: column; }
   .lat-maq { display: none; }
   .lat-acao { flex: none; width: 34px; padding: 0; }
   .lat-acao span { display: none; }
+  .lat-upd { width: 34px; padding: 0; justify-content: center; flex: none; }
+  .lat-upd-esq span, .lat-upd-badge { display: none; }
+  .lat-upd.novo::after { content: ''; position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 2px var(--card); }
   .lateral .abas { grid-column: 1 / -1; grid-row: 2; flex-direction: row; flex-wrap: wrap; gap: 6px; }
   .lateral .aba { padding: 8px 12px; }
   .lateral .aba.atual { box-shadow: inset 0 -2px 0 var(--acc); }
@@ -548,3 +563,43 @@ dialog.dlg.ini[open] { display: flex; flex-direction: column; }
   .var-val { grid-column: 1 / -1; }
   .err-sec .resumo { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---- dialogo de atualizacao do app */
+dialog.dlg.upd-dlg { width: min(560px, 94vw); padding: 0; overflow: hidden; }
+dialog.dlg.upd-dlg[open] { display: flex; flex-direction: column; }
+.upd-topo { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--borda); }
+.upd-topo .ico { width: 36px; height: 36px; border-radius: 10px; flex: none; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--acc), var(--vio)); }
+.upd-tit { flex: 1; min-width: 0; }
+.upd-tit .mut { font-size: 12px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upd-corpo { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; max-height: 62vh; overflow-y: auto; }
+.upd-vazio { padding: 18px 8px; text-align: center; font-size: 13px; }
+.upd-banner { display: flex; gap: 12px; align-items: flex-start; padding: 13px 15px; border-radius: 12px; border: 1px solid var(--borda); background: var(--card2); }
+.upd-banner .upd-ico { width: 30px; height: 30px; border-radius: 8px; flex: none; display: grid; place-items: center; }
+.upd-banner b { display: block; font-size: 14px; margin-bottom: 3px; }
+.upd-banner p { margin: 0; font-size: 12.5px; color: var(--txt2); line-height: 1.45; overflow-wrap: anywhere; }
+.upd-banner code { font: 600 12px var(--mono); color: var(--txt); background: var(--card); padding: 1px 5px; border-radius: 5px; border: 1px solid var(--borda); }
+.upd-banner.ok { border-color: color-mix(in srgb, var(--ok) 32%, var(--borda)); background: color-mix(in srgb, var(--ok) 9%, var(--card2)); }
+.upd-banner.ok .upd-ico { color: var(--ok); background: color-mix(in srgb, var(--ok) 16%, transparent); }
+.upd-banner.novo { border-color: color-mix(in srgb, var(--acc) 36%, var(--borda)); background: color-mix(in srgb, var(--acc) 9%, var(--card2)); }
+.upd-banner.novo .upd-ico { color: var(--acc); background: color-mix(in srgb, var(--acc) 16%, transparent); }
+.upd-banner.aviso { border-color: color-mix(in srgb, var(--warn) 34%, var(--borda)); background: color-mix(in srgb, var(--warn) 9%, var(--card2)); }
+.upd-banner.aviso .upd-ico { color: var(--warn); background: color-mix(in srgb, var(--warn) 16%, transparent); }
+.upd-banner.erro { border-color: color-mix(in srgb, var(--err) 34%, var(--borda)); background: color-mix(in srgb, var(--err) 9%, var(--card2)); }
+.upd-banner.erro .upd-ico { color: var(--err); background: color-mix(in srgb, var(--err) 16%, transparent); }
+.upd-versoes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--txt2); padding: 8px 12px; border-radius: 10px; background: var(--card2); border: 1px solid var(--borda); }
+.upd-versoes code { font: 650 12px var(--mono); padding: 2px 7px; border-radius: 6px; background: var(--card); border: 1px solid var(--borda); color: var(--txt); margin-left: 4px; }
+.upd-versoes code.novo { border-color: color-mix(in srgb, var(--acc) 45%, var(--borda)); color: var(--acc); }
+.upd-nota { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.45; background: var(--card2); border: 1px solid var(--borda); }
+.upd-nota svg.i { width: 15px; height: 15px; flex: none; margin-top: 2px; }
+.upd-sec-tit { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; font-weight: 700; color: var(--txt3); }
+.upd-commits { list-style: none; margin: 0; padding: 0; border: 1px solid var(--borda); border-radius: 11px; overflow: hidden; background: var(--ed-bg); }
+.upd-commits li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; }
+.upd-commits li + li { border-top: 1px solid color-mix(in srgb, var(--borda) 65%, transparent); }
+.upd-hash { font: 650 11.5px var(--mono); color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); padding: 2px 6px; border-radius: 6px; flex: none; margin-top: 1px; }
+.upd-cmsg { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.upd-cmsg b { font-size: 12.5px; font-weight: 600; color: var(--txt); overflow-wrap: anywhere; }
+.upd-cmsg small { font-size: 11.5px; color: var(--txt3); }
+.upd-remoto-box { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 11px; background: var(--card2); border: 1px solid var(--borda); }
+dialog.dlg.upd-dlg .rodape.upd-rodape { margin-top: 0; padding: 13px 20px; border-top: 1px solid var(--borda); justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: color-mix(in srgb, var(--card2) 45%, var(--card)); }
+.upd-rod-esq, .upd-rod-dir { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+a.btn { color: inherit; text-decoration: none; }

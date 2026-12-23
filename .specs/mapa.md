@@ -10,6 +10,7 @@
 | `ponte.ts` | Processos do PowerShell: filas `bases`, `maquina`, `arte`, `janela` e o processo de reserva para tarefas |
 | `tarefas.ts` | Ação em base e criação de ambiente: andamento e log |
 | `erros.ts` | Leitura dos `erro_*.log` (não passa pelo PowerShell, a não ser para achar as bases) |
+| `atualizacao.ts` | Verifica e aplica atualizações do próprio app via Git (com fallback para API do GitHub) |
 
 `app/ponte.ps1` recebe a operação (o `switch` de `Ponte-Executar`) e chama o motor. `motor.ps1` inclui `arte.ps1`.
 
@@ -43,6 +44,8 @@ Rota nova: linha em `ROTAS`, operação de mesmo nome em `Ponte-Executar` e linh
 | `/api/bases/ini/gravar` | `Ini-Gravar` | bases |
 | `/api/erros` | `lista` | erros.ts |
 | `/api/erros/ler` | `le` | erros.ts |
+| `/api/atualizacao` | `verificar` | atualizacao.ts |
+| `/api/atualizacao/aplicar` | `aplicar` | atualizacao.ts |
 | `/api/webagent/lista` | `WebAgent-Lista`, `Navegadores` | bases |
 | `/api/webagent/adicionar` | `WebAgent-Adicionar` | bases |
 | `/api/webagent/remover` | `WebAgent-Remover` | bases |

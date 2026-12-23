@@ -4,6 +4,7 @@ import { E } from './estado.ts';
 import * as erros from './erros.ts';
 import { basesOk, carregaBases } from './bases.ts';
 import { carregaWebAgents } from './abrir.ts';
+import { verificarAtualizacao } from './atualizacao.ts';
 import { ajustaOrigem, arteEstado, arteInfo, carregaRpos, detectar, mostraPasso, origem, renderAmb } from './nova.ts';
 import { fechaSplash, splashPasso } from './splash.ts';
 
@@ -40,6 +41,7 @@ $$('.aba').forEach((a) => (a.onclick = () => aba(a.dataset.aba)));
 
 setInterval(() => { if (!document.hidden && !$('#abaBases').classList.contains('escondido')) carregaBases(); }, 5000);
 setInterval(() => { if (!document.hidden) erros.atualizar(false); }, 5000);
+setInterval(() => { if (!document.hidden) verificarAtualizacao(false, true); }, 30 * 60 * 1000);
 
 renderAmb(); mostraPasso(0); ajustaOrigem();
 aba(Object.hasOwn(ABAS, location.hash.slice(1)) ? location.hash.slice(1) : store.get('aba', 'bases'));
@@ -52,4 +54,4 @@ Promise.allSettled([
   etapa(arteEstado().then(() => { carregaRpos(); if (E.arteLogin && origem() === 'arte') arteInfo(); }).catch((e) => toast(`ARTE: ${e.message}`, 'err')), 'ARTE verificado'),
   etapa(carregaWebAgents(), 'web-agent verificado'),
   etapa(basesOk, 'Bases carregadas'),
-]).then(fechaSplash);
+]).then(() => { fechaSplash(); verificarAtualizacao(false, true); });

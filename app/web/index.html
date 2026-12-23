@@ -41,6 +41,10 @@
     </div>
     <div class="lat-rodape">
       <div class="lat-maq" id="subtitulo">Sobe, desliga e atualiza as suas bases</div>
+      <button class="lat-upd" id="btnAtualizar" title="Verificar se há uma nova versão do app">
+        <span class="lat-upd-esq"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span id="updLabel">Verificar atualização</span></span>
+        <span class="lat-upd-badge" id="updBadge"></span>
+      </button>
       <div class="lat-botoes">
         <button class="lat-acao" id="btnTema" title="Alternar tema claro/escuro"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Tema</span></button>
         <button class="lat-acao perigo" id="btnSair" title="Encerrar o app"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg><span>Encerrar</span></button>
@@ -291,6 +295,28 @@
     <button class="btn" id="iniDesfazer">Desfazer alterações</button>
     <button class="btn" id="iniSalvar" title="Ctrl+S">Salvar</button>
     <button class="btn pri" id="iniSalvarReiniciar">Salvar e reiniciar a base</button>
+  </div>
+</dialog>
+<dialog class="dlg upd-dlg" id="dlgUpd">
+  <div class="upd-topo">
+    <span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+    <div class="upd-tit">
+      <h3 style="margin:0">Atualizações do app</h3>
+      <div class="mut" id="updSub">Verificando repositório…</div>
+    </div>
+    <button class="icone-btn" id="updFecharX" title="Fechar (Esc)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div id="updCorpo" class="upd-corpo"></div>
+  <div class="rodape upd-rodape">
+    <div class="upd-rod-esq">
+      <a class="btn peq" id="updGithub" href="https://github.com/lucascriado/ambientesProtheus" target="_blank" rel="noopener">Ver no GitHub</a>
+      <button class="btn peq" id="updRechecar">Verificar agora</button>
+    </div>
+    <div class="upd-rod-dir">
+      <button class="btn" id="updFechar">Fechar</button>
+      <button class="btn pri escondido" id="updAplicar">Atualizar agora</button>
+      <button class="btn pri escondido" id="updRecarregar">Recarregar página</button>
+    </div>
   </div>
 </dialog>
 <div class="toasts" id="toasts"></div>

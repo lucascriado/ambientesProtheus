@@ -1,5 +1,6 @@
 // Todas as rotas /api. A maioria só repassa para uma operação do ponte.ps1.
 import { pede, type NomeFila } from './ponte.ts';
+import { criaVerificadorAtualizacao } from './atualizacao.ts';
 import { criaLeitorDeErros } from './erros.ts';
 import { iniciaCriacao, iniciaJob, jobDe, logJob, progresso, resumoJob } from './tarefas.ts';
 import { ErroHttp, type Json } from './tipos.ts';
@@ -8,6 +9,7 @@ export type Rota = (b: Json, q: URLSearchParams) => unknown;
 const texto = (v: unknown) => (v === undefined || v === null ? '' : String(v));
 const desde = (q: URLSearchParams) => Math.max(0, parseInt(q.get('desde') || '0', 10) || 0);
 const erros = criaLeitorDeErros();
+const atualizacao = criaVerificadorAtualizacao();
 
 /** Rota que é uma operação do PowerShell com o mesmo nome. */
 const motor = (fila: NomeFila, op: string): Rota => (b) => pede(fila, op, b);
@@ -50,6 +52,9 @@ export const ROTAS: Record<string, Rota> = {
 
   '/api/erros': (_, q) => erros.lista(q.get('reler') === '1'),
   '/api/erros/ler': (b) => erros.le(texto(b.base), texto(b.nome)),
+
+  '/api/atualizacao': (_, q) => atualizacao.verificar(q.get('forcar') === '1'),
+  '/api/atualizacao/aplicar': () => atualizacao.aplicar(),
 
   '/api/webagent/lista': motor('bases', 'webagent/lista'),
   '/api/webagent/adicionar': motor('bases', 'webagent/adicionar'),
